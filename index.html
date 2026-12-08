@@ -1304,6 +1304,19 @@ body.easy #view.home-ref>.callbtn{display:flex}
 
 body #view#view.home-ref>section.sec.nextsq{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;margin-left:0!important;margin-right:0!important}
 body #view#view.home-ref>section.sec.nextsq>.sec__h{padding:0 4px}
+
+/* rhythm pass: one text column (40px), one heading height, one heading-to-content gap */
+#view .sec__h{min-height:32px!important;margin-bottom:2px!important;align-items:center!important;padding-left:20px!important;padding-right:20px!important}
+#view .is-card>.sec__h{padding-left:0!important;padding-right:0!important}
+#view .sec__h h2{line-height:1.3!important;margin:0!important}
+#view .sec__h .link{min-height:32px;display:inline-flex;align-items:center}
+body #view#view.home-ref>section.sec.nextsq>.sec__h{padding:0 20px!important}
+#view.home-ref>.quick button,.sq{padding:18px 20px!important}
+#view.home-ref>.quick button::after{font-size:13px!important}
+#view .eb{margin-bottom:-6px!important;line-height:1.4!important}
+
+#view>header.sec{padding-left:20px!important;padding-right:20px!important}
+#view>header.sec h1{padding-left:0!important}
 </style>
 </head>
 <body>
@@ -4349,6 +4362,22 @@ window.addEventListener('hashchange', () => { const h = location.hash.slice(1); 
   function run(){ if(busy) return; busy=true; try{ build(); }finally{ setTimeout(function(){ busy=false; },0); } }
   function boot(){ var v=document.getElementById('view'); if(!v) return; run(); new MutationObserver(run).observe(v,{childList:true}); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(boot,180); }); else setTimeout(boot,180);
+})();</script>
+<script>
+/* rhythm pass: mark sections that are drawn as a card so headings share one text column */
+(function(){
+  function tag(){
+    var v=document.getElementById('view'); if(!v) return;
+    [].forEach.call(v.querySelectorAll('.sec__h'),function(h){
+      var p=h.parentElement; if(!p) return;
+      var bg=getComputedStyle(p).backgroundColor, on=!(bg==='rgba(0, 0, 0, 0)'||bg==='transparent')&&parseFloat(getComputedStyle(p).paddingLeft)>=16;
+      if(p.classList.contains('is-card')!==on) p.classList.toggle('is-card',on);
+    });
+  }
+  var t=null;
+  function run(){ clearTimeout(t); t=setTimeout(tag,60); }
+  function boot(){ var v=document.getElementById('view'); if(!v) return; tag(); setTimeout(tag,400); new MutationObserver(run).observe(v,{childList:true,subtree:true,attributes:true,attributeFilter:['class']}); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(boot,260); }); else setTimeout(boot,260);
 })();</script>
 </body>
 </html>
