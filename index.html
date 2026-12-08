@@ -1192,6 +1192,32 @@ input[type="checkbox"],input[type="radio"]{accent-color:#00A383}
 .cmtyv__in input{flex:1;min-width:0;border:0;background:#F1F6F4;border-radius:999px;padding:0 16px;height:46px;font:inherit;font-size:15px;letter-spacing:-.02em;color:#15181C}
 .cmtyv__in button{flex:none;border:0;background:#15181C;color:#2CE5B9;border-radius:999px;height:46px;padding:0 18px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
 #phone:has(.cmtyv) .aifab{display:none}
+
+/* easy mode: bigger type, fewer things on screen (from the review: "앱 사용 어려움" was the top barrier) */
+.easybtn{border:0;background:#15181C;color:#2CE5B9;font:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;border-radius:999px;padding:0 14px;height:38px;white-space:nowrap;cursor:pointer}
+body.easy .easybtn{background:#2CE5B9;color:#053A30}
+.famask{display:none}
+body.easy #view{zoom:1.13}
+body.easy #sheets .sheet__body{zoom:1.1}
+body.easy #view.home-ref>.toptabs,body.easy #view.home-ref>.pswitch,body.easy #view.home-ref>.week,body.easy #view.home-ref>.bridge,body.easy #view.home-ref>.lifecard,body.easy #view.home-ref>.morebtn,body.easy #view.home-ref>.askbar,body.easy #view.home-ref>section.sec:not(.is-today),body.easy #view.home-ref>.is-folded{display:none!important}
+body.easy #view.home-ref>.herocard{margin-top:6px}
+body.easy #view.home-ref>.sec.is-today{margin-top:14px}
+body.easy #view.home-ref>.sec.is-today .notice__in>p{-webkit-line-clamp:2}
+body.easy #view.home-ref>.quick{grid-template-columns:1fr 1fr!important;gap:12px!important;background:none!important;box-shadow:none!important;padding:0!important;margin-top:14px}
+body.easy #view.home-ref>.quick button{flex-direction:row!important;justify-content:flex-start;gap:12px!important;background:#fff!important;box-shadow:0 6px 18px rgba(5,58,48,.07)!important;border-radius:22px!important;padding:16px 14px!important;min-height:76px!important}
+body.easy #view.home-ref>.quick button>span:last-child{font-size:16px!important;font-weight:800!important;white-space:normal!important;text-align:left;line-height:1.25}
+body.easy #view.home-ref>.quick .tile{width:46px!important;height:46px!important;flex:none}
+body.easy #view.home-ref>.famask{display:flex;order:8;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;margin-top:12px;border:0;border-radius:22px;background:#15181C;color:#fff;font:inherit;font-size:16px;font-weight:800;letter-spacing:-.03em;cursor:pointer}
+body.easy #view.home-ref>.famask small{font-size:13px;font-weight:600;color:#2CE5B9}
+body.easy .aifab b{font-size:16px}
+.etoast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:95;background:#15181C;color:#fff;font-size:14.5px;font-weight:700;letter-spacing:-.02em;border-radius:999px;padding:12px 18px;box-shadow:0 10px 28px rgba(0,0,0,.25);white-space:nowrap}
+
+.basisline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0 2px;font-size:13px;line-height:1.4;letter-spacing:-.02em;color:#5B636E}
+.basisline b{font-weight:800;color:#15181C;margin-right:2px}
+.basisline span{background:#DCFBF2;color:#00856A;font-weight:700;border-radius:999px;padding:3px 10px}
+.basisline em{font-style:normal;flex-basis:100%}
+.famrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;background:#15181C;color:#fff;border-radius:22px;padding:16px 18px;margin:14px 0 2px;font:inherit;font-size:16px;font-weight:800;letter-spacing:-.03em;text-align:left;cursor:pointer}
+.famrow small{font-size:13px;font-weight:600;color:#2CE5B9;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2826,7 +2852,7 @@ function cardHtml(id, first) {
     <section class="est c-${look[0]} ${first ? 'est--print' : ''}" aria-label="미리 받는 견적">
       <div class="notice__band"></div>
       <div class="est__in">
-        <div class="est__head"><b style="color:var(--ink)">미리 받는 견적</b><span class="kgpill">${N} <b>${c.p.weight}kg</b> 맞춤</span></div><p class="kgnote"><b>몸무게 ${c.p.weight}kg</b>에 맞춰 계산했어요. 체중이 다르면 추천과 금액이 달라져요.</p>
+        <div class="est__head"><b style="color:var(--ink)">미리 받는 견적</b><span class="kgpill">${N} <b>${c.p.weight}kg</b> 맞춤</span></div><p class="kgnote"><b>몸무게 ${c.p.weight}kg</b>에 맞춰 계산했어요. 체중이 다르면 추천과 금액이 달라져요.</p><p class="basisline"><b>이 금액의 기준</b><span>몸무게 ${c.p.weight}kg</span><span>${(typeof UI!=="undefined"&&UI.basis==="mine")?"내 병원 영수증 반영":"전국 평균"}</span><em>영수증을 기록할수록 우리 병원 값에 가까워져요</em></p>
         ${stages}
         ${total}
       </div>
@@ -3850,7 +3876,7 @@ window.addEventListener('hashchange', () => { const h = location.hash.slice(1); 
     photo:'<svg viewBox="0 0 24 24"><path d="M4 6h4l1.500-2h5L16 6h4v13H4zm8 3.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z"/></svg>',
     bow:'<svg viewBox="0 0 24 24"><path d="M3 18a9 9 0 0 1 18 0h-2.500a6.500 6.500 0 0 0-13 0zm5 0a4 4 0 0 1 8 0h-2.500a1.500 1.500 0 0 0-3 0z"/></svg>'
   };
-  var pet={name:'우리 아이',age:'',kg:'',img:''}, photos={}, done={}, openKey='health';
+  var pet={name:'우리 아이',age:'',kg:'',img:''}, photos={}, done=(function(){ try{ return JSON.parse(localStorage.getItem('miri-life-done')||'{}')||{}; }catch(e){ return {}; } })(), openKey='health';
   function read(){
     var h=document.querySelector('#view .herocard h1'); if(!h) return;
     var m=h.textContent.match(/^(.+?)의 오늘/); if(m) pet.name=m[1];
@@ -3912,7 +3938,7 @@ window.addEventListener('hashchange', () => { const h = location.hash.slice(1); 
   });
   document.addEventListener('change',function(e){
     var t=e.target; if(!t||!t.getAttribute) return;
-    if(t.hasAttribute('data-life-chk')){ done[t.getAttribute('data-life-chk')]=t.checked; }
+    if(t.hasAttribute('data-life-chk')){ done[t.getAttribute('data-life-chk')]=t.checked; try{ localStorage.setItem('miri-life-done',JSON.stringify(done)); }catch(e){} }
     else if(t.hasAttribute('data-life-photo')&&t.files){ var list=photos[pet.name]||(photos[pet.name]=[]), n=t.files.length, c=0;
       [].forEach.call(t.files,function(f){ var r=new FileReader(); r.onload=function(){ list.push(r.result); if(++c===n) render(); }; r.readAsDataURL(f); }); }
   });
@@ -4093,6 +4119,34 @@ window.addEventListener('hashchange', () => { const h = location.hash.slice(1); 
   var busy=false;
   function boot(){ var v=document.getElementById('view'); if(!v) return; put(); new MutationObserver(function(){ if(busy) return; busy=true; try{ put(); }finally{ setTimeout(function(){ busy=false; },0); } }).observe(v,{childList:true,subtree:true}); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(boot,100); }); else setTimeout(boot,100);
+})();</script>
+<script>(function(){
+  function get(){ try{ return localStorage.getItem('miri-easy')==='1'; }catch(e){ return false; } }
+  function set(on){ document.body.classList.toggle('easy',on); try{ localStorage.setItem('miri-easy',on?'1':'0'); }catch(e){} sync(); var v=document.getElementById('view'); if(v) v.scrollTop=0; }
+  function sync(){ var on=document.body.classList.contains('easy'); [].forEach.call(document.querySelectorAll('.easybtn'),function(b){ b.textContent=on?'기본 화면':'큰 글씨'; b.setAttribute('aria-pressed',on?'true':'false'); }); }
+  function toast(t){ var o=document.querySelector('.etoast'); if(o) o.remove(); var d=document.createElement('div'); d.className='etoast'; d.setAttribute('role','status'); d.textContent=t; document.body.appendChild(d); setTimeout(function(){ if(d.parentNode) d.remove(); },2600); }
+  function put(){
+    var v=document.getElementById('view'); if(!v) return;
+    var bar=v.querySelector(':scope > header.brandbar'); 
+    if(bar&&!bar.querySelector('.easybtn')){ var sp=bar.firstElementChild; if(sp&&sp.tagName==='SPAN'&&!sp.children.length){ var b=document.createElement('button'); b.type='button'; b.className='easybtn'; b.setAttribute('aria-label','큰 글씨와 쉬운 화면으로 바꾸기'); sp.appendChild(b); sync(); } }
+    var h1=v.querySelector(':scope > header.sec > h1'); if(h1&&h1.textContent.trim()==='내 정보'&&!v.querySelector('.famrow')){ var fr=document.createElement('button'); fr.type='button'; fr.className='famrow famask-go'; fr.innerHTML='<span>가족에게 부탁하기</span><small>링크 보내기 ›</small>'; var hd=v.querySelector(':scope > header.sec'); hd.parentNode.insertBefore(fr,hd.nextSibling); }
+    var q=v.querySelector(':scope > .quick');
+    if(q&&!v.querySelector(':scope > .famask')){ var f=document.createElement('button'); f.type='button'; f.className='famask'; f.innerHTML='가족에게 부탁하기 <small>링크 보내기</small>'; v.appendChild(f); }
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target; if(!t.closest) return;
+    if(t.closest('.easybtn')){ set(!document.body.classList.contains('easy')); return; }
+    if(t.closest('[data-tour="start"]')){ if(document.body.classList.contains('easy')) set(false); return; }
+    if(t.closest('.famask')||t.closest('.famask-go')){
+      var url=location.origin+location.pathname, msg='미리 앱에서 우리 강아지 병원비를 같이 봐 주세요.';
+      if(navigator.share){ navigator.share({title:'미리',text:msg,url:url}).catch(function(){}); }
+      else if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(msg+' '+url).then(function(){ toast('링크를 복사했어요. 가족에게 붙여 보내세요'); },function(){ toast('복사하지 못했어요. 주소를 직접 보내 주세요'); }); }
+      else toast('이 기기에서는 보내기를 열 수 없어요');
+    }
+  });
+  var busy=false;
+  function boot(){ if(get()) document.body.classList.add('easy'); var v=document.getElementById('view'); if(!v) return; put(); new MutationObserver(function(){ if(busy) return; busy=true; try{ put(); }finally{ setTimeout(function(){ busy=false; },0); } }).observe(v,{childList:true}); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(boot,110); }); else setTimeout(boot,110);
 })();</script>
 </body>
 </html>
