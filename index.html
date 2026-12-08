@@ -1269,6 +1269,41 @@ body.easy #view.home-ref>.callbtn{display:flex}
 .callbtn,.famrow,.cmty{min-height:76px;box-sizing:border-box}
 .callbtn>span,.famrow>span,.cmty__m b{font-size:17px;font-weight:700;letter-spacing:-.03em}
 #view .morebtn{background:#fff;box-shadow:0 6px 18px rgba(5,58,48,.07);min-height:60px}
+
+/* square tiles pass: quick actions and next-up cards as 2x2 squares */
+#view.home-ref>.quick{grid-template-columns:1fr 1fr!important;gap:12px!important;background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+#view.home-ref>.quick button{flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:0!important;aspect-ratio:1/.86;min-height:0!important;padding:16px!important;background:#fff!important;border-radius:24px!important;box-shadow:0 6px 18px rgba(5,58,48,.07)!important;text-align:left!important;overflow:hidden!important}
+#view.home-ref>.quick .tile{position:static!important;width:48px!important;height:48px!important;border-radius:16px!important;flex:none}
+#view.home-ref>.quick button>span:last-child{display:block;margin-top:auto;font-size:18px!important;font-weight:800!important;color:#15181C!important;white-space:nowrap;line-height:1.25!important;letter-spacing:-.04em!important}
+#view.home-ref>.quick button::after{display:block!important;margin-top:4px;max-width:none!important;font-size:13.5px;font-weight:500;line-height:1.35;letter-spacing:-.02em;color:#6B737E;white-space:nowrap}
+#view.home-ref>.quick button:nth-child(1)::after{content:"가기 전에 금액을 알아요"!important}
+#view.home-ref>.quick button:nth-child(2)::after{content:"화면이 대신 물어봐요"!important}
+#view.home-ref>.quick button:nth-child(3)::after{content:"기록이 내 손에 쌓여요"!important}
+#view.home-ref>.quick button:nth-child(4)::after{content:"견적을 대신 알아봐요"!important}
+.sq-off{display:none!important}
+#view.home-ref>section.sec.nextsq{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;display:flex;flex-direction:column;gap:12px}
+.sqgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sq{display:flex;flex-direction:column;align-items:flex-start;aspect-ratio:1/.86;padding:16px;border:0;border-radius:24px;background:#fff;box-shadow:0 6px 18px rgba(5,58,48,.07);text-align:left;font:inherit;color:#15181C;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.sq:active{background:#F1F5F4}
+.sq__top{display:flex;align-items:center;gap:8px;width:100%}
+.sq__top .tile{width:40px;height:40px;border-radius:14px;flex:none}
+.sq__top .tile svg{width:22px;height:22px}
+.sq__c{font-size:13px;font-weight:700;color:#00856A;background:#DCFBF2;border-radius:999px;padding:4px 10px;letter-spacing:-.02em;white-space:nowrap}
+.sq__t{margin-top:auto;font-size:18px;font-weight:800;letter-spacing:-.04em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sq__s{margin-top:3px;font-size:13px;font-weight:500;color:#6B737E;letter-spacing:-.02em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sq__n{margin-top:6px;font-size:16px;font-weight:800;letter-spacing:-.03em;color:#00856A;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+#view.home-ref>section.sec.nextsq.nextsq{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+#view.home-ref>.quick button{aspect-ratio:1/.8}
+.sq{aspect-ratio:1/.8}
+.sq>*{flex:none}
+.sq__s{display:none}
+.sq__t{line-height:1.3;font-size:19px}
+.sq__n{margin-top:2px;line-height:1.3}
+#view.home-ref>.sec.is-today .notice .link{display:none}
+
+body #view#view.home-ref>section.sec.nextsq{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;margin-left:0!important;margin-right:0!important}
+body #view#view.home-ref>section.sec.nextsq>.sec__h{padding:0 4px}
 </style>
 </head>
 <body>
@@ -4274,6 +4309,46 @@ window.addEventListener('hashchange', () => { const h = location.hash.slice(1); 
   var busy=false;
   function boot(){ var v=document.getElementById('view'); if(!v) return; tag(); new MutationObserver(function(){ if(busy) return; busy=true; try{ tag(); }finally{ setTimeout(function(){ busy=false; },0); } }).observe(v,{childList:true}); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(boot,140); }); else setTimeout(boot,140);
+})();</script>
+<script>
+/* square tiles: rebuild "next up" as a 2x2 grid of square cards */
+(function(){
+  function txt(el){ return el?el.textContent.trim():''; }
+  function split(t){ var i=t.indexOf(','); return i>0?[t.slice(0,i).trim(),t.slice(i+1).trim()]:[t,'']; }
+  function build(){
+    var v=document.getElementById('view'); if(!v) return;
+    var q=v.querySelector(':scope > .quick'); if(!q) return;
+    var lab=q.querySelector('[data-tab="concierge"] > span:last-child'); if(lab&&txt(lab)==='맡기기') lab.textContent='대신 맡기기';
+    if(v.querySelector(':scope > .nextsq')) return;
+    var next=null, more=null;
+    [].forEach.call(v.children,function(c){
+      if(c.tagName!=='SECTION'||!c.classList.contains('sec')) return;
+      var h=txt(c.querySelector('.sec__h h2'));
+      if(/^그다음/.test(h)) next=c; else if(/^이어서/.test(h)) more=c;
+    });
+    if(!next) return;
+    var items=[], seen={};
+    var a=next.querySelector('article[data-id]');
+    if(a) items.push({id:a.getAttribute('data-id'),c:txt(a.querySelector('.chip')),t:txt(a.querySelector('h3')),n:txt(a.querySelector('.est__sum')),ic:a.querySelector('.tile')});
+    if(more) [].forEach.call(more.querySelectorAll('.row[data-id]'),function(r){ items.push({id:r.getAttribute('data-id'),c:txt(r.querySelector('.row__s')),t:txt(r.querySelector('.row__t')),n:txt(r.querySelector('.num')),ic:r.querySelector('.tile')}); });
+    items=items.filter(function(x){ if(!x.id||seen[x.id]) return false; seen[x.id]=1; return true; }).slice(0,4);
+    if(items.length<2) return;
+    var s=document.createElement('section'); s.className='sec nextsq'; s.setAttribute('aria-label','그다음 챙길 일');
+    var h='<div class="sec__h"><h2>그다음 챙길 일</h2><button class="link" data-act="tab" data-tab="cards">전체 보기</button></div><div class="sqgrid">';
+    items.forEach(function(x){
+      var p=split(x.t), ic=x.ic?x.ic.cloneNode(true):null; if(ic) ic.classList.remove('tile--sm');
+      h+='<button type="button" class="sq" data-act="card" data-id="'+x.id+'"><span class="sq__top">'+(ic?ic.outerHTML:'')+'<span class="sq__c"></span></span><b class="sq__t"></b><span class="sq__s"></span><span class="sq__n"></span></button>';
+    });
+    s.innerHTML=h+'</div>';
+    [].forEach.call(s.querySelectorAll('.sq'),function(b,k){ var x=items[k], p=split(x.t);
+      b.querySelector('.sq__c').textContent=x.c; b.querySelector('.sq__t').textContent=p[0]; b.querySelector('.sq__s').textContent=p[1]||'미리 준비해요'; b.querySelector('.sq__n').textContent=x.n||'금액 없이 준비'; });
+    next.classList.add('sq-off'); if(more) more.classList.add('sq-off');
+    v.insertBefore(s,next);
+  }
+  var busy=false;
+  function run(){ if(busy) return; busy=true; try{ build(); }finally{ setTimeout(function(){ busy=false; },0); } }
+  function boot(){ var v=document.getElementById('view'); if(!v) return; run(); new MutationObserver(run).observe(v,{childList:true}); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(boot,180); }); else setTimeout(boot,180);
 })();</script>
 </body>
 </html>
